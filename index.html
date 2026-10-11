@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="dns-prefetch" href="https://www.gstatic.com">
+<link rel="dns-prefetch" href="https://firestore.googleapis.com">
+<link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<title>Edime Hub</title>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="theme-color" content="#075E54">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Edime Hub">
+<link rel="apple-touch-icon" id="appleIcon">
+<style>
+/* System fonts - loads instantly, no internet needed */
+</style>
+<script>
+  // Single shared copy of the app icon, reused everywhere it's needed
+  // (apple touch icon, loading logo, login logo, install banner icon,
+  // notification icon, both manifest icon sizes) instead of the same
+  // ~4KB base64 image being duplicated 7 times throughout the file.
+  window.ICON_B64="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCABgAGADASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAABAECAwUGAAf/xAA3EAACAQMCAwYDBgUFAAAAAAABAgMABBEFIRIxUQYTIkFhcRQygQdSkaGxwUJicrLRFTNTkuH/xAAYAQEAAwEAAAAAAAAAAAAAAAACAAEDBP/EACERAAICAQUBAAMAAAAAAAAAAAABAhESAxMhMUFRInHw/9oADAMBAAIRAxEAPwDza81OW5YiMmOPyAO596D503GK6uyEFBUjCUnJ2xxrqSj9G0838/FJkWy7FhsWPQfuaZSTfQHFFJM4SGN3boi5qxTQdQZeJokjH87gH8K0NxqmmaPF8OuA4G0MK5P16fWs5d9o9UmJ7lIYE8gF4j+JqOkNwS7Yp0K+OyCJz0D/AOaFu9NvrNeK5tJY0++V8P4jalh7QarbuH4opN+TRDB/Ctn2c7a6dcolvqmLOZjwniBMTe58vrtQc0Fx+GANdXoXa3sjBLbte6JBiceJ4Iz4ZF6qOvoNjXn3nSTTCd51Yafq1zZOBxmSLO8bHI+nSq/B6V3vUaTVMidCU4HINRg0qnAqFikGWZIV2LHc9B51cyXrWVssVthHIwuP4R196C7PwG5urmQjPAoA+p/8pdTHDfSJ9zC1Ivix3igXbJJySTkk8yetGafpt3qTullF3jIMsOID2G/n6UHGO8nihUgPK4RcnbJOK0Gp6Zc9mLJZra6fvp5eF3IClQqk7D3PP0FCU0nS7M/2Utvaz3FwLeGGR5/+NV8VQ3lm8MrwzxtHKhwyOuCD6itj2TuXa8iv9SuhaxyZjEUrEiU8+JFO6jrzHTFP+0TSJhcrr8NzDd6ddhFjlixhNsKvPfYc/wBKK1MpYsjtMF+zrtFJbX8OiX0hNtM3Dbux/wBp/Jc9D+Rov7S+zy6bexanbrwwXhIkUDZZRuf+w39wawdzxx4mj4lKkFXHkw3G9e29r8at9nT3ki+L4eG7B6NsT/caDeE0R/TxjeuNOPnSYyd66SgfO1OzsaZS5oiNF2BZDeX0MhGWjV1B9CQf1FQdp4e61y4CDIkKuuPPIH75qmsbx9O1CO6TOFOHA81POti1rDqktrcklu78SMpxxDmM/XegpVwXJ+gHZfRluL559VgCwQkcKz7K7e3NsbbCt5q9vBqVh3kZhW4jRhBcXEAAhkHruBtg7jzzzFCWNrHEoaZMj7y/MPceY/P3qTUbpWU2qFQk65jZT4Wcct/UZU/SsZtXZk5JvgxkGgax/qM08sRnlEMhWcThxIxUquGzvz+lTaR2hjsdFm7NJ3RtblXQ3bjwiVxzwf4c8IzzHOt32cnHwfB4SpcBQ65wcZJ/tqu1jsja3TvK1tE++Wk4eDHuy4H40NxN8l7qfDMlJPJJ2efTTAFuFiMZhYgYcHGffNb3tTeRWf2evZBxxC2htgB18IP6Gs/JpFmohmzO95EQHLfK4HIk4Gdsb8zjeqDtVqbzyJYo/EkJ4pP6+n0H5mm5LUnHHwNvKkUJ3NLjem4xTs11jA6UUmaUUBnMvEMVYaBrcujyd3MhltCclRzT1H+KAFO7pnUHhyDRlHIriqZv11qC7i47WZZFI8juPceVVsl63eNtxKTlkJ2Y9fQ+orHfDuHJjyGU7kHBFTC41KEAmViv84B/OsJacjPbp/iz1aO+sohbNZzLOXVndDkBGOM5xjJ9NuVXHxqSW4kuZVCqPmchVX9hXjSalq/gCThOL5SqLvUF09xck/F3EspHMSOTj6UdiUgy0nJ23R7JPDHKmVPhYbOp6+YNeQXML21xLBL88TsjZ6g11jcarp0irYXM8JYZCBsqR/Sdqmv3urqeS7uo8SPgyMBgE4Az9a10dOUG7Lhp4egtKDvTeVd0rpNAYUtJSisxCSHwHFTKnFBCTGHwv38YqJhkYNM7tFGSKhKCYEObhAvCScAZ5bdaRFa3jm70+FlIC8Wd6sZND+I0+wnsYMvJHxTcUgG/ljNEDRbeCbR4J4iHuWZbgCToPIjlWW9GgZR+/wAiqi3lsR5cJ/SnNLA4M0rYeLIaP7xHKjtN0u0uO1B0+RG+HWSQABiDgDberDRtGsrvSLm5ks5bmeO4eNUSfu+IAjzO3nVvWUSnKKKjvC9/attvCST60ySArG7G37vByWE3Ft7VZdoNFtLPTba7it5rWZ5CjQPKJQB14hyNUCKq7gb1pCeasuNNWiTIzXZpK4GkIhrqNv8ATZrRzhWaPyIG496CB9azjNSVobi49ijnT2gmKbQyHIBGEPI8qjqdbq4XBEm4xvwjPLGc9cbZpO/ClRPeyyXdjp8C2sytboVyV+flyqdry4FrpbRWkwexOSzDwtv+nlQy6leoCBcMc4zxKDy5eVQyTSSAh2HiAU4UAkDlWW0iqiaBdZtYriXUbfSbhLyRSOJyOBSeZG2aH0zU4rbSJdL1Cxu5RNIXPdkAkEjr6iqr4y5ySZck8yVBz6H0zvXG8uTKshmbvFUqGwMgHnVbKDhGi1u76OTSF07TNOuYoGl70tKeIkjpgVUGKRVLNG6qG4SSpwD0qQX11xFhMQx5kKMnzxy5Ukl1PKpWRgQxycIATy8x7A/StIRxVItJLoizXZ3NJnFHaVpdxqcwSFcID4pG5D/NNtLsiVn/2Q==";
+  window.addEventListener('DOMContentLoaded',()=>{
+    const appleIcon=document.getElementById('appleIcon');if(appleIcon)appleIcon.href=window.ICON_B64;
+    const el=document.getElementById('ldLogo');if(el)el.src=window.ICON_B64;
+    const loginLogo=document.getElementById('loginLogo');if(loginLogo)loginLogo.src=window.ICON_B64;
+    const ibIcon=document.getElementById('ibIcon');if(ibIcon)ibIcon.src=window.ICON_B64;
+  });
+</script>
+<style>
+:root{
+  --bg:#f0f2f5;--card:#fff;--hdr:#075E54;--hdr2:#128C7E;
+  --text:#111;--sub:#888;--sent:#d9fdd3;--recv:#fff;
+  --inp:#f0f0f0;--scr:#e5ddd5;--bdr:rgba(0,0,0,0.07);--lbl:#999;
+}
+body.dark{
+  --bg:#0d1117;--card:#161b22;--hdr:#0a3d2e;--hdr2:#0d5c46;
+  --text:#e6edf3;--sub:#8b949e;--sent:#1a3a2a;--recv:#1c2128;
+  --inp:#21262d;--scr:#0d1117;--bdr:rgba(255,255,255,0.06);--lbl:#484f58;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;height:100dvh;background:var(--bg);overflow:hidden}
+.screen{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.hidden{display:none!important}
+
+/* ── LOGIN ── */
+#loginScreen{background:linear-gradient(160deg,#0f1923 0%,#1b4332 100%);align-items:center;justify-content:center;padding:24px;gap:0}
+.logo-img{width:80px;height:80px;border-radius:20px;margin-bottom:12px;object-fit:cover}
+.logo-placeholder{width:80px;height:80px;border-radius:20px;margin-bottom:12px;background:linear-gradient(135deg,#06d6a0,#075E54);display:flex;align-items:center;justify-content:center;font-size:36px}
+.app-title{font-size:34px;font-weight:800;color:#fff;margin-bottom:4px}
+.app-sub{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:32px}
+.login-box{width:100%;max-width:340px;display:flex;flex-direction:column;gap:11px}
+.fi{position:relative}
+.fi-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:17px;pointer-events:none}
+.fi input{width:100%;padding:14px 14px 14px 44px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.12);border-radius:13px;font-size:15px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#fff;outline:none;transition:border-color .2s}
+.fi input::placeholder{color:rgba(255,255,255,.35)}
+.fi input:focus{border-color:#06d6a0;background:rgba(6,214,160,.06)}
+.login-btn{padding:15px;background:linear-gradient(135deg,#06d6a0,#00b87c);border:none;border-radius:13px;font-size:16px;font-weight:800;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#0f1923;cursor:pointer;box-shadow:0 6px 20px rgba(6,214,160,.3)}
+.login-btn:disabled{opacity:.6;cursor:not-allowed}
+.code-hint{font-size:11px;color:rgba(255,255,255,.3);text-align:center}
+
+/* ── SHARED HEADER ── */
+.app-hdr{background:var(--hdr);padding:12px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.app-hdr h2{color:#fff;font-size:20px;font-weight:800;flex:1}
+.hbtn{background:rgba(255,255,255,.12);border:none;color:#fff;cursor:pointer;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.back-btn{background:none;border:none;color:#fff;font-size:28px;cursor:pointer;padding:0;line-height:1;flex-shrink:0}
+
+/* ── BOTTOM NAV ── */
+.bot-nav{background:var(--card);display:flex;border-top:1px solid var(--bdr);flex-shrink:0;z-index:10}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;cursor:pointer;border:none;background:none;color:var(--sub);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:10px;font-weight:700;gap:3px;transition:color .15s;position:relative}
+.nav-btn.active{color:var(--hdr2)}
+.nav-btn svg{width:22px;height:22px;fill:currentColor}
+.nav-dot{position:absolute;top:6px;right:calc(50% - 16px);width:8px;height:8px;background:#25D366;border-radius:50%;border:2px solid var(--card);display:none}
+.nav-dot.show{display:block}
+
+/* ── iOS INSTALL BANNER ── */
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+
+/* ── INSTALL BANNER ── */
+/* ── DOWNLOAD THE APP POPUP ── */
+.ip-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100000;align-items:center;justify-content:center;padding:20px}
+.ip-overlay.show{display:flex}
+.ip-card{background:#1c2128;border-radius:20px;padding:28px 22px 22px;max-width:340px;width:100%;text-align:center;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:ipPop .25s ease}
+@keyframes ipPop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.ip-close{position:absolute;top:12px;right:14px;background:none;border:none;color:rgba(255,255,255,.4);font-size:20px;cursor:pointer}
+.ip-icon{width:72px;height:72px;border-radius:18px;object-fit:cover;margin-bottom:14px}
+.ip-title{color:#fff;font-weight:800;font-size:19px;margin-bottom:8px}
+.ip-sub{color:rgba(255,255,255,.6);font-size:13px;line-height:1.5;margin-bottom:20px}
+.ip-primary-btn{background:linear-gradient(135deg,#06d6a0,#00b87c);border:none;color:#06281f;font-weight:800;font-size:15px;padding:13px 20px;border-radius:12px;cursor:pointer;width:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+.ip-ios-steps{display:none;text-align:left;background:rgba(255,255,255,.05);border-radius:12px;padding:14px;margin-bottom:16px}
+.ip-step{color:rgba(255,255,255,.85);font-size:13px;line-height:1.5;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start}
+.ip-step:last-child{margin-bottom:0}
+.ip-num{background:#075E54;color:#fff;font-weight:800;font-size:11px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+
+/* ── SEARCH ── */
+.srch-wrap{padding:8px 12px;background:var(--hdr);flex-shrink:0}
+.srch-box{position:relative}
+.srch-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none}
+.srch-inp{width:100%;padding:9px 14px 9px 34px;border-radius:22px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;outline:none}
+.srch-inp::placeholder{color:rgba(255,255,255,.45)}
+
+/* ── USER LIST ── */
+#userList{flex:1;overflow-y:auto;padding-bottom:4px}
+.sec-lbl{padding:10px 16px 4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--lbl)}
+.chat-row{background:var(--card);padding:12px 16px;margin:3px 10px;border-radius:14px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 3px var(--bdr);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.chat-row:active{transform:scale(.98)}
+.chat-row.me-row{background:linear-gradient(135deg,rgba(6,214,160,.08),rgba(6,214,160,.04));border:1.5px solid rgba(6,214,160,.2);cursor:default}
+.av{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;flex-shrink:0;position:relative;overflow:hidden;background:linear-gradient(135deg,#128C7E,#075E54);color:#fff}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.me-av{background:linear-gradient(135deg,#06d6a0,#00b87c);color:#0f1923}
+.av.grp-av{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+.on-dot{position:absolute;bottom:1px;right:1px;width:13px;height:13px;background:#25D366;border-radius:50%;border:2px solid var(--card)}
+.off-dot{position:absolute;bottom:1px;right:1px;width:13px;height:13px;background:#6e7681;border-radius:50%;border:2px solid var(--card)}
+.row-info{flex:1;min-width:0}
+.row-name{font-size:15px;font-weight:700;color:var(--text)}
+.row-sub{font-size:12px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-sub.on{color:#25D366;font-weight:600}
+.you-tag{background:#06d6a0;color:#0f1923;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;text-transform:uppercase;flex-shrink:0}
+.ubadge{background:#25D366;color:#fff;font-size:11px;font-weight:800;min-width:22px;height:22px;border-radius:99px;display:none;align-items:center;justify-content:center;padding:0 5px;flex-shrink:0}
+.ubadge.show{display:flex}
+
+/* ── CHAT SCREEN ── */
+#chatScreen{position:relative}
+#chatBg{position:absolute;inset:0;pointer-events:none;z-index:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:.55;transition:opacity .3s}
+#chatHdr{display:flex;align-items:center;padding:10px 12px;background:var(--hdr);color:#fff;flex-shrink:0;gap:10px;position:relative;z-index:2}
+#selBar{display:none;background:#253340;padding:0 6px;flex-direction:row;align-items:center;height:56px;flex-shrink:0;position:relative;z-index:2;gap:4px}
+#selBar.show{display:flex}
+.sbk{background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:0 10px;height:100%;display:flex;align-items:center}
+.sbc{color:#fff;font-size:17px;font-weight:700;flex:1;padding-left:4px}
+.sbb{background:none;border:none;color:#fff;cursor:pointer;padding:0 10px;height:100%;display:flex;align-items:center;opacity:.9}
+.sbb svg{width:22px;height:22px;fill:#fff}
+.msg-wrap.selected .message{outline:2px solid #06d6a0;background:rgba(6,214,160,.1)!important}
+.ch-av{width:40px;height:40px;border-radius:50%;background:var(--hdr2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;overflow:hidden;cursor:pointer}
+.ch-av img{width:100%;height:100%;object-fit:cover}
+.ch-info{flex:1;display:flex;flex-direction:column;line-height:1.3}
+#cUN{font-size:16px;font-weight:700;color:#fff}
+#cUS{font-size:11px;color:rgba(255,255,255,.75)}
+
+/* messages */
+.chat-msgs{flex:1;overflow-y:auto;padding:10px 8px;display:flex;flex-direction:column;gap:3px;position:relative;z-index:1}
+.msg-wrap{display:flex;flex-direction:column}
+.msg-wrap.sent{align-items:flex-end}
+.msg-wrap.received{align-items:flex-start}
+.message{max-width:80%;padding:7px 11px 24px;border-radius:12px;font-size:14px;line-height:1.45;position:relative;word-break:break-word;min-width:70px}
+.message.sent{background:var(--sent);border-bottom-right-radius:3px;color:var(--text)}
+.message.received{background:var(--recv);border-bottom-left-radius:3px;color:var(--text);box-shadow:0 1px 2px var(--bdr)}
+.msg-sndr{font-size:11px;font-weight:700;color:#128C7E;margin-bottom:3px}
+.msg-time{position:absolute;bottom:5px;right:8px;font-size:10px;color:var(--sub);display:flex;align-items:center;gap:2px;white-space:nowrap;opacity:.75}
+.rtick{font-size:11px}
+.rtick.seen{color:#34B7F1;opacity:1}
+.msg-img{max-width:210px;border-radius:9px;display:block;cursor:pointer;margin-bottom:2px}
+.rply-prev{background:rgba(0,0,0,.06);border-left:3px solid #128C7E;border-radius:6px;padding:5px 8px;margin-bottom:5px;font-size:12px}
+body.dark .rply-prev{background:rgba(255,255,255,.06)}
+.rply-prev strong{color:#128C7E;display:block;font-size:11px;margin-bottom:1px}
+.rply-prev span{color:var(--sub);font-size:12px}
+.edit-tag{font-size:10px;opacity:.5;margin-left:3px}
+.rx-bar{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.rx-chip{background:var(--card);border-radius:99px;padding:3px 8px;font-size:12px;cursor:pointer;border:1px solid var(--bdr);box-shadow:0 1px 2px var(--bdr)}
+.rx-chip.mine{border-color:#128C7E;background:rgba(18,140,126,.1)}
+.rx-picker{display:none;position:fixed;left:50%;transform:translateX(-50%);background:#1c1c1e;border-radius:99px;padding:10px 16px;box-shadow:0 8px 32px rgba(0,0,0,.5);gap:12px;z-index:999;white-space:nowrap}
+.rx-picker.show{display:flex}
+.rx-picker span{font-size:26px;cursor:pointer}
+
+/* reply / edit bars */
+#replyBar,#editBar,#imgPrevBar{flex-shrink:0;display:none;position:relative;z-index:2}
+#replyBar.show,#editBar.show,#imgPrevBar.show{display:flex}
+#replyBar{background:rgba(0,0,0,.04);padding:8px 14px;align-items:center;gap:10px;border-top:1px solid var(--bdr)}
+body.dark #replyBar{background:rgba(255,255,255,.04)}
+.rb-inner{flex:1;border-left:3px solid #128C7E;padding-left:8px;min-width:0}
+.rb-name{font-size:11px;font-weight:700;color:#128C7E}
+.rb-txt{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x-btn{background:none;border:none;color:var(--sub);font-size:20px;cursor:pointer;flex-shrink:0}
+#editBar{background:#fff8e1;padding:8px 14px;align-items:center;gap:10px;border-top:2px solid #ffc107}
+body.dark #editBar{background:rgba(255,193,7,.08)}
+.eb-txt{flex:1;font-size:13px;color:#856404;font-weight:600}
+#imgPrevBar{background:rgba(6,214,160,.08);padding:8px 12px;align-items:center;gap:10px;border-top:1px solid rgba(6,214,160,.2)}
+#imgPrev{width:48px;height:48px;object-fit:cover;border-radius:8px}
+.ipb-txt{flex:1;font-size:13px;color:var(--sub)}
+
+/* chat input */
+.chat-inp{display:flex;padding:8px 10px;background:var(--hdr);gap:8px;align-items:flex-end;flex-shrink:0;position:relative;z-index:2}
+#msgInp{flex:1;border-radius:22px;padding:10px 15px;border:none;font-size:14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;outline:none;resize:none;max-height:100px;background:var(--inp);color:var(--text);line-height:1.4}
+.ibtn{width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.15);font-size:17px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;transition:background .15s}
+#recBtn.rec{background:#e53935}
+#sendBtn{background:var(--hdr2)}
+
+/* ── STATUS SCREEN ── */
+#statusScreen{overflow:hidden}
+.st-hdr{background:var(--hdr);padding:14px 16px;flex-shrink:0}
+.st-hdr h2{color:#fff;font-size:20px;font-weight:800}
+#stFeed{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:10px;padding-bottom:120px}
+.st-post{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 4px var(--bdr)}
+.st-ph{display:flex;align-items:center;gap:10px;padding:12px 14px 8px}
+.st-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#128C7E,#075E54);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;overflow:hidden;flex-shrink:0}
+.st-av img{width:100%;height:100%;object-fit:cover}
+.st-meta{flex:1}
+.st-name{font-size:14px;font-weight:700;color:var(--text)}
+.st-time{font-size:11px;color:var(--sub)}
+.st-body{padding:4px 14px 10px;font-size:15px;color:var(--text);line-height:1.55;white-space:pre-wrap}
+.st-img{width:100%;max-height:320px;object-fit:cover;cursor:pointer;display:block}
+.st-acts{display:flex;padding:8px 14px;gap:16px;border-top:1px solid var(--bdr)}
+.st-act{background:none;border:none;color:var(--sub);font-size:13px;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;display:flex;align-items:center;gap:5px;font-weight:600;padding:4px 0;transition:color .15s}
+.st-act.liked{color:#e53935}
+.st-act.commented{color:var(--hdr2)}
+.st-comments{padding:0 14px 10px;display:flex;flex-direction:column;gap:6px}
+.st-comment{background:var(--inp);border-radius:10px;padding:7px 10px}
+.st-comment-name{font-size:11px;font-weight:700;color:#128C7E;margin-bottom:2px}
+.st-comment-txt{font-size:13px;color:var(--text)}
+.st-comment-inp{display:none;padding:8px 14px 12px;gap:8px;align-items:center}
+.st-comment-inp.show{display:flex}
+.st-comment-inp input{flex:1;border-radius:22px;padding:8px 14px;border:1px solid var(--bdr);font-size:13px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;outline:none;background:var(--inp);color:var(--text)}
+.st-comment-send{width:34px;height:34px;border-radius:50%;border:none;background:var(--hdr2);color:#fff;font-size:16px;cursor:pointer;flex-shrink:0}
+.st-compose{background:var(--card);padding:10px 12px;border-top:1px solid var(--bdr);flex-shrink:0;display:flex;gap:8px;align-items:flex-end}
+#stInp{flex:1;border-radius:14px;padding:10px 14px;border:1.5px solid var(--bdr);font-size:14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;outline:none;background:var(--bg);color:var(--text);resize:none;max-height:80px;transition:border-color .2s}
+#stInp:focus{border-color:var(--hdr2)}
+.st-send-btns{display:flex;gap:6px;align-items:center}
+#stImgBtn,#stSendBtn{width:38px;height:38px;border-radius:50%;border:none;background:var(--hdr2);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* ── PROFILE SCREEN ── */
+#profileScreen{overflow:hidden}
+.pr-body{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.pp-wrap{position:relative;width:100px;height:100px;margin-bottom:4px}
+.pp{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#128C7E,#075E54);color:#fff;font-size:38px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pp img{width:100%;height:100%;object-fit:cover}
+.pp-edit{position:absolute;bottom:2px;right:2px;width:28px;height:28px;border-radius:50%;background:#06d6a0;border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer}
+.pr-name{font-size:22px;font-weight:800;color:var(--text)}
+.pr-email{font-size:13px;color:var(--sub);margin-top:-4px}
+.pr-card{width:100%;background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px var(--bdr)}
+.pr-card h3{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.pr-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bdr)}
+.pr-row:last-child{border:none;padding-bottom:0}
+.pr-lbl{font-size:15px;font-weight:600;color:var(--text)}
+.tog{width:48px;height:26px;background:#ccc;border-radius:99px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.tog.on{background:#06d6a0}
+.tog-k{position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog.on .tog-k{left:25px}
+.wall-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.wall-opt{aspect-ratio:1;border-radius:10px;cursor:pointer;border:3px solid transparent;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:rgba(255,255,255,.9);transition:border-color .15s}
+.wall-opt.active{border-color:#06d6a0}
+.inv-box{background:var(--bg);border-radius:10px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+.inv-val{font-size:20px;font-weight:800;letter-spacing:.12em;color:#128C7E}
+.cp-btn{background:var(--hdr2);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+.logout-btn{width:100%;padding:14px;background:linear-gradient(135deg,#e53935,#b71c1c);border:none;border-radius:13px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+
+/* ── LIGHTBOX ── */
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+#lightbox.show{display:flex}
+#lbImg{max-width:95vw;max-height:88vh;border-radius:8px;object-fit:contain}
+#lbName{color:rgba(255,255,255,.7);font-size:14px;font-weight:700}
+#lbClose{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:24px;cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+/* ── LOADING SCREEN ── */
+#loadingScreen{position:fixed;inset:0;background:linear-gradient(160deg,#0f1923,#1b4332);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;gap:16px;transition:opacity .5s}
+#loadingScreen.fade{opacity:0;pointer-events:none}
+.ld-logo{width:90px;height:90px;border-radius:22px;object-fit:cover;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.ld-title{color:#fff;font-size:28px;font-weight:800}
+.ld-bar{width:200px;height:4px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.ld-prog{height:100%;background:linear-gradient(90deg,#06d6a0,#00b87c);border-radius:99px;width:0%;transition:width .4s ease}
+.ld-txt{color:rgba(255,255,255,.5);font-size:13px}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(16px);background:rgba(30,30,30,.95);color:#fff;padding:10px 20px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:9999;white-space:nowrap;backdrop-filter:blur(8px)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<!-- OneSignal: real push notifications, delivered even when the app is fully closed -->
+<script src="https://cdn.onesignal.com/sdks/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred=window.OneSignalDeferred||[];
+  OneSignalDeferred.push(async function(OneSignal){
+    await OneSignal.init({appId:"829bc19b-6a9a-4d04-a5a6-b50a0aea1009"});
+  });
+</script>
+</head>
+<body>
+
+<!-- OFFLINE BAR -->
+<div id="offlineBar" style="display:none;position:fixed;top:0;left:0;right:0;background:#8b2e2e;color:#fff;text-align:center;font-size:12px;font-weight:700;padding:6px;z-index:99999;">📡 You're offline — messages will send once you're back online</div>
+
+<!-- LOADING SCREEN -->
+<div id="loadingScreen">
+  <img class="ld-logo" id="ldLogo" src="" alt="">
+  <div class="ld-title">Edime Hub</div>
+  <div class="ld-bar"><div class="ld-prog" id="ldProg"></div></div>
+  <div class="ld-txt" id="ldTxt">Loading...</div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lbClose">✕</button>
+  <img id="lbImg" src="" alt="">
+  <div id="lbName"></div>
+</div>
+<div id="toast"></div>
+
+<!-- ══ LOGIN ══ -->
+<div id="loginScreen" class="screen" style="display:flex;">
+  <img id="loginLogo" class="logo-img" alt="Edime Hub">
+  <div class="app-title">Edime Hub</div>
+  <div class="app-sub">Your private family space</div>
+  <div class="login-box">
+    <div class="fi"><span class="fi-icon">👤</span><input type="text" id="nameInp" placeholder="Your name" autocomplete="off"></div>
+    <div class="fi"><span class="fi-icon">📧</span><input type="email" id="emailInp" placeholder="Email address" autocomplete="off"></div>
+    <div class="fi"><span class="fi-icon">🔑</span><input type="password" id="passInp" placeholder="Password (min 6 chars)"></div>
+    <div class="fi"><span class="fi-icon">🔐</span><input type="text" id="codeInp" placeholder="Family invite code" autocomplete="off"></div>
+    <div class="code-hint">Ask your family admin for the invite code</div>
+    <button class="login-btn" id="loginBtn">Enter Hub →</button>
+  </div>
+</div>
+
+<!-- ══ FAMILY / CHATS ══ -->
+<div id="familyScreen" class="screen hidden">
+  <div class="app-hdr">
+    <h2>Edime Hub</h2>
+    <span class="my-badge" id="myBadge" style="background:rgba(255,255,255,.15);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.25);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+    <button class="hbtn" id="instBtn" title="Install App" style="font-size:12px;font-weight:800;width:auto;padding:0 9px;border-radius:8px;gap:4px;">📲</button>
+    <button class="hbtn" id="profileBtn" title="Profile">👤</button>
+  </div>
+  <!-- DOWNLOAD THE APP POPUP: shown once after first login, or any time via the 📲 button -->
+  <div id="installPopup" class="ip-overlay">
+    <div class="ip-card">
+      <button class="ip-close" id="ipClose">✕</button>
+      <img id="ibIcon" class="ip-icon" alt="Edime Hub">
+      <div class="ip-title">Download the App</div>
+      <div class="ip-sub">Get Edime Hub on your home screen — faster, full-screen, and with real notifications.</div>
+      <div class="ip-ios-steps" id="ipIosSteps">
+        <div class="ip-step"><span class="ip-num">1</span><span>Tap the <strong>Share</strong> icon <span style="font-size:15px">⎙</span> in Safari's toolbar</span></div>
+        <div class="ip-step"><span class="ip-num">2</span><span>Scroll down and tap <strong>"Add to Home Screen"</strong></span></div>
+        <div class="ip-step"><span class="ip-num">3</span><span>Tap <strong>Add</strong> in the top right</span></div>
+      </div>
+      <button class="ip-primary-btn" id="ipPrimaryBtn">📲 Install Now</button>
+    </div>
+  </div>
+  <div class="srch-wrap">
+    <div class="srch-box">
+      <span class="srch-ico">🔍</span>
+      <input class="srch-inp" id="srchInp" placeholder="Search family members..." autocomplete="off">
+    </div>
+  </div>
+  <div id="userList"></div>
+  <div class="bot-nav">
+    <button class="nav-btn active" id="navChats">
+      <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+      Chats
+    </button>
+    <button class="nav-btn" id="navStatus">
+      <div class="nav-dot" id="statusDot"></div>
+      <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+      Status
+    </button>
+  </div>
+</div>
+
+<!-- ══ STATUS ══ -->
+<div id="statusScreen" class="screen hidden">
+  <div class="st-hdr"><h2>📣 Status</h2></div>
+  <div id="stFeed"></div>
+  <div class="st-compose">
+    <textarea id="stInp" placeholder="What's on your mind?" rows="2"></textarea>
+    <div class="st-send-btns">
+      <button id="stImgBtn">📷</button>
+      <input type="file" id="stImgInp" accept="image/*" style="display:none">
+      <button id="stSendBtn">➤</button>
+    </div>
+  </div>
+  <div class="bot-nav">
+    <button class="nav-btn" id="navChats2">
+      <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+      Chats
+    </button>
+    <button class="nav-btn active" id="navStatus2">
+      <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+      Status
+    </button>
+  </div>
+</div>
+
+<!-- ══ CHAT ══ -->
+<div id="chatScreen" class="screen hidden">
+  <div id="chatBg"></div>
+  <div id="chatHdr">
+    <button class="back-btn" id="chatBack">‹</button>
+    <div class="ch-av" id="chatAv">?</div>
+    <div class="ch-info">
+      <div id="cUN">Name</div>
+      <div id="cUS">online</div>
+    </div>
+  </div>
+  <div id="selBar">
+    <button class="sbk" onclick="window._clrSel()">
+      <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:white"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <span class="sbc" id="selCnt">1</span>
+    <button class="sbb" onclick="window._selReply()" title="Reply"><svg viewBox="0 0 24 24"><path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/></svg></button>
+    <button class="sbb" onclick="window._selStar()" title="Star"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+    <button class="sbb" id="selDelBtn" onclick="window._selDel()" title="Delete"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
+    <button class="sbb" onclick="window._selCopy()" title="Copy"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
+    <button class="sbb" id="selEditBtn" onclick="window._selEdit()" title="Edit"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+  </div>
+  <div id="replyBar">
+    <div class="rb-inner"><div class="rb-name" id="rbName"></div><div class="rb-txt" id="rbTxt"></div></div>
+    <button class="x-btn" id="cancelReply">✕</button>
+  </div>
+  <div id="editBar">
+    <div class="eb-txt">✏️ Editing message</div>
+    <button class="x-btn" id="cancelEdit">✕</button>
+  </div>
+  <div id="imgPrevBar">
+    <img id="imgPrev" src="" alt="">
+    <div class="ipb-txt">Photo ready to send</div>
+    <button class="x-btn" id="cancelImg">✕</button>
+  </div>
+  <button id="loadOlderBtn" class="hidden" style="margin:8px auto;display:block;background:rgba(255,255,255,.85);border:1px solid var(--bdr);color:var(--hdr2);font-weight:700;font-size:12px;padding:8px 16px;border-radius:20px;cursor:pointer;position:relative;z-index:1;">⬆️ Load earlier messages</button>
+  <div id="messages" class="chat-msgs"></div>
+  <div class="chat-inp">
+    <button class="ibtn" id="photoBtn">📷</button>
+    <input type="file" id="photoInp" accept="image/*" style="display:none">
+    <button class="ibtn" id="recBtn">🎤</button>
+    <textarea id="msgInp" placeholder="Type a message..." rows="1"></textarea>
+    <button class="ibtn" id="sendBtn">➤</button>
+  </div>
+</div>
+
+<!-- ══ PROFILE ══ -->
+<div id="profileScreen" class="screen hidden">
+  <div class="app-hdr">
+    <button class="back-btn" id="profileBack">‹</button>
+    <h2>My Profile</h2>
+  </div>
+  <div class="pr-body">
+    <div class="pp-wrap">
+      <div class="pp" id="ppDisp">?</div>
+      <div class="pp-edit" id="ppEditBtn">✏️</div>
+      <input type="file" id="ppInp" accept="image/*" style="display:none">
+    </div>
+    <div class="pr-name" id="prName"></div>
+    <div class="pr-email" id="prEmail"></div>
+
+    <div class="pr-card">
+      <h3>Appearance</h3>
+      <div class="pr-row">
+        <span class="pr-lbl">🌙 Dark Mode</span>
+        <div class="tog" id="darkTog"><div class="tog-k"></div></div>
+      </div>
+    </div>
+
+    <div class="pr-card">
+      <h3>🎨 Chat Wallpaper</h3>
+      <div class="wall-grid" id="wallGrid">
+        <div class="wall-opt active" style="background:linear-gradient(135deg,#e5ddd5,#ccc)" data-w="default">Default</div>
+        <div class="wall-opt" style="background:linear-gradient(135deg,#1a1a2e,#16213e)" data-w="dark">Dark</div>
+        <div class="wall-opt" style="background:linear-gradient(135deg,#0f2027,#2c5364)" data-w="night">Night</div>
+        <div class="wall-opt" style="background:linear-gradient(135deg,#134e5e,#71b280)" data-w="nature">Nature</div>
+        <div class="wall-opt" style="background:linear-gradient(135deg,#3a1c71,#ffaf7b)" data-w="sunset">Sunset</div>
+        <div class="wall-opt" style="background:linear-gradient(135deg,#000428,#004e92)" data-w="ocean">Ocean</div>
+      </div>
+      <button id="custWallBtn" style="width:100%;margin-top:10px;padding:10px;background:var(--hdr2);color:#fff;border:none;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-weight:700;cursor:pointer;font-size:14px;">📷 Use My Own Photo</button>
+      <input type="file" id="custWallInp" accept="image/*" style="display:none">
+    </div>
+
+    <div class="pr-card">
+      <h3>🔐 Family Invite Code</h3>
+      <div class="inv-box">
+        <span class="inv-val">EDIME2025</span>
+        <button class="cp-btn" id="cpCodeBtn">Copy</button>
+      </div>
+      <div style="font-size:12px;color:var(--sub);margin-top:8px;">Share this with family members to join</div>
+    </div>
+
+    <div class="pr-card">
+      <h3>Account</h3>
+      <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FIREBASE + APP LOGIC ══ -->
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";/* Firebase loaded */
+import{getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import{getFirestore,collection,addDoc,onSnapshot,query,orderBy,where,limit,limitToLast,startAfter,getDocs,setDoc,doc,updateDoc,deleteDoc,getDoc,enableIndexedDbPersistence}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const app=initializeApp({apiKey:"AIzaSyDa8b7xvhiUPgDW9Zx-q3MATrQSN0yN8tI",authDomain:"edime-hub.firebaseapp.com",projectId:"edime-hub",storageBucket:"edime-hub.firebasestorage.app",messagingSenderId:"542470795247",appId:"1:542470795247:web:6f7a7f09e81c8a2615101a"});
+const auth=getAuth(app),db=getFirestore(app);
+// Lets Firestore keep queued writes (like messages sent while offline) safe in
+// local storage and sync them once back online — survives even a closed tab,
+// not just the current session. Silently falls back to in-memory-only queuing
+// (still works within the same session) if the browser/tab doesn't support it.
+enableIndexedDbPersistence(db).catch(()=>{});
+const CODE="EDIME2025";
+const WALLS={default:"linear-gradient(135deg,#e5ddd5,#ccc)",dark:"linear-gradient(135deg,#1a1a2e,#16213e)",night:"linear-gradient(135deg,#0f2027,#2c5364)",nature:"linear-gradient(135deg,#134e5e,#71b280)",sunset:"linear-gradient(135deg,#3a1c71,#ffaf7b)",ocean:"linear-gradient(135deg,#000428,#004e92)"};
+
+// State
+let curChat=null,curPartner=null,curIsGrp=false;
+let msgUnsub=null,usrUnsub=null,notUnsub=null;
+let isRec=false,mRec=null,aChunks=[];
+let pendImg=null,stPendImg=null;
+let replyTo=null,editId=null,selMsg=null,dPpt=null;
+// Cache of all family users, kept in sync by loadUsers' single listener.
+// openChat/watchStatus used to open their own onSnapshot listeners every call — that leaked.
+// Now they just read from this cache instead.
+let usersCache={};
+// Tracks which chat ids we currently have a badge/notification listener for,
+// so we only rebuild that listener when the family actually changes (not on every presence blip).
+let chatIds=[];
+let badgeUnsub=null;
+let lastTsByChat={};
+// Pagination for chat history: we keep a live window of the most recent
+// PAGE_SIZE messages, and fetch older pages on demand instead of downloading
+// an entire chat's history the moment it's opened.
+const PAGE_SIZE=40;
+let msgEls=new Map();
+let oldestTs=null,reachedStart=false,loadingOlder=false;
+
+// Helpers
+const $=id=>document.getElementById(id);
+function toast(m,d=2800){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),d);}
+function show(id){$(id).classList.remove("hidden")}
+function hide(id){$(id).classList.add("hidden")}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function tnow(){return new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
+function tago(ts){if(!ts)return"";const d=(Date.now()-ts)/1000;if(d<60)return"just now";if(d<3600)return Math.floor(d/60)+"m ago";if(d<86400)return Math.floor(d/3600)+"h ago";return new Date(ts).toLocaleDateString();}
+function hleft(ts){return Math.max(0,Math.round((86400000-(Date.now()-ts))/3600000))+"h left"}
+
+// Resize + compress a picked image file to a dataURL that's guaranteed to stay
+// under Firestore's 1MB-per-document limit (base64 adds ~33% on top of raw bytes,
+// so we budget maxBytes well under 1MB to leave room for the rest of the message/doc).
+function compressImage(file,{maxDim=1280,startQuality=0.75,maxBytes=700000}={}){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file);
+    const img=new Image();
+    img.onload=()=>{
+      URL.revokeObjectURL(url);
+      let w=img.width,h=img.height;
+      if(w>maxDim&&w>=h){h=Math.round(h*maxDim/w);w=maxDim;}
+      else if(h>maxDim){w=Math.round(w*maxDim/h);h=maxDim;}
+      const canvas=document.createElement("canvas");
+      canvas.width=w;canvas.height=h;
+      canvas.getContext("2d").drawImage(img,0,0,w,h);
+      let q=startQuality;
+      const tryExport=()=>{
+        const dataUrl=canvas.toDataURL("image/jpeg",q);
+        const approxBytes=Math.ceil((dataUrl.length-(dataUrl.indexOf(",")+1))*0.75);
+        if(approxBytes<=maxBytes||q<=0.35){resolve(dataUrl);}
+        else{q-=0.1;tryExport();}
+      };
+      tryExport();
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Could not load image"));};
+    img.src=url;
+  });
+}
+
+// ONLINE / OFFLINE
+function updateOfflineBar(){
+  const bar=$("offlineBar");if(!bar)return;
+  bar.style.display=navigator.onLine?"none":"block";
+}
+window.addEventListener("online",()=>{updateOfflineBar();toast("Back online ✅");});
+window.addEventListener("offline",()=>{updateOfflineBar();toast("You're offline — messages will send once reconnected",3500);});
+updateOfflineBar();
+
+// Dark mode
+function applyDark(on){document.body.classList.toggle("dark",on);$("darkTog").classList.toggle("on",on);localStorage.setItem("dm",on?"1":"0")}
+applyDark(localStorage.getItem("dm")==="1");
+$("darkTog").addEventListener("click",()=>applyDark(!document.body.classList.contains("dark")));
+
+// Wallpaper
+function applyWall(w){
+  const bg=$("chatBg");if(!bg)return;
+  bg.style.backgroundImage="";bg.style.background="";
+  if(!w||w==="default"){bg.style.background=WALLS.default;bg.style.opacity=".4";}
+  else if(WALLS[w]){bg.style.background=WALLS[w];bg.style.opacity=".6";}
+  else if(w.startsWith("data:")||w.startsWith("http")){bg.style.backgroundImage=`url('${w}')`;bg.style.backgroundSize="cover";bg.style.backgroundPosition="center";bg.style.opacity=".4";}
+}
+const savedW=localStorage.getItem("cwall")||"default";
+applyWall(savedW);
+document.querySelectorAll(".wall-opt").forEach(o=>{
+  if(o.dataset.w===savedW)o.classList.add("active");
+  o.addEventListener("click",()=>{
+    document.querySelectorAll(".wall-opt").forEach(x=>x.classList.remove("active"));
+    o.classList.add("active");localStorage.setItem("cwall",o.dataset.w);applyWall(o.dataset.w);toast("Wallpaper updated ✅");
+  });
+});
+$("custWallBtn").addEventListener("click",()=>$("custWallInp").click());
+$("custWallInp").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onloadend=()=>{localStorage.setItem("cwall",r.result);applyWall(r.result);document.querySelectorAll(".wall-opt").forEach(x=>x.classList.remove("active"));toast("Custom wallpaper set ✅");};
+  r.readAsDataURL(f);e.target.value="";
+});
+
+// User presence
+async function saveUser(name,photo,code){
+  const u=auth.currentUser;if(!u)return;
+  const d={uid:u.uid,name,email:u.email,online:true,lastSeen:Date.now()};
+  if(photo)d.photoURL=photo;
+  // Only sent on first signup (see doLogin) — Firestore security rules check
+  // this against the real invite code before allowing the user doc to be created.
+  // It's not needed on later calls since the rule only checks document creation.
+  if(code)d.inviteCode=code;
+  await setDoc(doc(db,"users",u.uid),d,{merge:true});
+}
+async function setOffline(){
+  const u=auth.currentUser;if(!u)return;
+  try{await updateDoc(doc(db,"users",u.uid),{online:false,lastSeen:Date.now()});}catch(e){}
+}
+function startPresence(){
+  const u=auth.currentUser;if(!u)return;
+  const r=doc(db,"users",u.uid);
+  const iv=setInterval(()=>{try{updateDoc(r,{online:true,lastSeen:Date.now()});}catch(e){}},20000);
+  document.addEventListener("visibilitychange",()=>{try{updateDoc(r,{online:!document.hidden,lastSeen:Date.now()});}catch(e){}});
+  window.addEventListener("beforeunload",()=>{clearInterval(iv);try{updateDoc(r,{online:false,lastSeen:Date.now()});}catch(e){}});
+  let it;
+  const rst=()=>{clearTimeout(it);try{updateDoc(r,{online:true,lastSeen:Date.now()});}catch(e){}it=setTimeout(()=>{try{updateDoc(r,{online:false,lastSeen:Date.now()});}catch(e){}},60000);};
+  ["touchstart","click","keydown"].forEach(ev=>document.addEventListener(ev,rst,{passive:true}));
+  rst();
+}
+
+// Notifications
+async function reqNotif(){if(!("Notification"in window))return;if(Notification.permission==="default")await Notification.requestPermission();}
+
+// Tells OneSignal "this device belongs to this person", so pushes can be
+// targeted by name later, and asks for push permission.
+function registerPush(name){
+  if(!window.OneSignalDeferred)return;
+  OneSignalDeferred.push(async function(OneSignal){
+    try{
+      await OneSignal.login(name);
+      const granted=await OneSignal.Notifications.permission;
+      if(!granted)await OneSignal.Notifications.requestPermission();
+    }catch(e){}
+  });
+}
+
+// Sends a real push notification via OneSignal — delivered even if the
+// recipient's app/browser is fully closed, unlike the browser Notification
+// API used by sendNotif() above (which only works while a tab is open).
+async function sendPush(toName,title,body){
+  try{
+    await fetch("https://api.onesignal.com/notifications",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json; charset=utf-8",
+        "Authorization":"Key os_v2_app_qkn4dg3ktjgqjjngwufav2qqbgm43vifkpfeeb5xwep7l6tuitwcn2oeedyheghankpr2wuhgpx22vvrkmry7247lstdb33rkwzn3ea"
+      },
+      body:JSON.stringify({
+        app_id:"829bc19b-6a9a-4d04-a5a6-b50a0aea1009",
+        include_aliases:{external_id:[toName]},
+        target_channel:"push",
+        headings:{en:"💬 "+title},
+        contents:{en:body}
+      })
+    });
+  }catch(e){}
+}
+function sendNotif(sender,body){
+  if(Notification.permission!=="granted")return;
+  if(document.visibilityState==="visible")return;
+  try{const n=new Notification("💬 "+sender,{body,icon:window.ICON_B64,tag:"eh"});n.onclick=()=>{window.focus();n.close()};}catch(e){}
+}
+function listenNotifs(myName){
+  // No-op now — kept so existing call sites don't break.
+  // New-message notifications are sent from rebuildBadgeListener() instead,
+  // which already has one live listener scoped to this family's chats.
+}
+
+// Show family screen
+function showFamily(name){
+  localStorage.setItem("uname",name);
+  $("myBadge").textContent="👤 "+name;
+  hide("loginScreen");hide("chatScreen");hide("profileScreen");hide("statusScreen");
+  show("familyScreen");
+  loadUsers(name);
+  maybeShowInstallPopup();
+}
+
+// DOWNLOAD THE APP POPUP
+function maybeShowInstallPopup(){
+  const standalone=window.matchMedia("(display-mode:standalone)").matches||window.navigator.standalone;
+  if(standalone)return; // already installed
+  if(localStorage.getItem("installPopupSeen"))return; // shown once already — never again
+  setTimeout(showInstallPopup,1800);
+}
+function showInstallPopup(){
+  const isIOS=/iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
+  $("ipIosSteps").style.display=isIOS?"block":"none";
+  $("ipPrimaryBtn").textContent=isIOS?"Got it 👍":"📲 Install Now";
+  $("installPopup").classList.add("show");
+}
+function closeInstallPopup(){
+  $("installPopup").classList.remove("show");
+  localStorage.setItem("installPopupSeen","1");
+}
+
+// LOGIN
+async function doLogin(){
+  const name=$("nameInp").value.trim(),email=$("emailInp").value.trim(),pass=$("passInp").value.trim(),code=$("codeInp").value.trim();
+  if(!name){toast("Enter your name");return}
+  if(!email){toast("Enter your email");return}
+  if(pass.length<6){toast("Password needs 6+ characters");return}
+  if(!code){toast("Enter the family invite code");return}
+  if(code.toUpperCase()!==CODE){toast("❌ Wrong invite code!");return}
+  const btn=$("loginBtn");btn.textContent="Please wait...";btn.disabled=true;
+  try{
+    try{await signInWithEmailAndPassword(auth,email,pass);}
+    catch(e){
+      if(["auth/user-not-found","auth/invalid-credential","auth/invalid-login-credentials","auth/wrong-password"].includes(e.code)){
+        await createUserWithEmailAndPassword(auth,email,pass);
+      }else throw e;
+    }
+    await saveUser(name,null,code.toUpperCase());startPresence();
+    btn.textContent="Enter Hub →";btn.disabled=false;
+    showFamily(name);reqNotif();listenNotifs(name);registerPush(name);
+  }catch(e){
+    btn.textContent="Enter Hub →";btn.disabled=false;
+    if(e.code==="auth/email-already-in-use")toast("Wrong password for this email");
+    else if(e.code==="auth/weak-password")toast("Password must be 6+ characters");
+    else toast(e.message||"Login failed");
+  }
+}
+
+// LOGOUT
+async function doLogout(){
+  await setOffline();await signOut(auth);
+  localStorage.removeItem("uname");
+  if(usrUnsub)usrUnsub();if(notUnsub)notUnsub();
+  hide("familyScreen");hide("profileScreen");
+  const ls=$("loginScreen");ls.classList.remove("hidden");ls.style.display="flex";
+}
+
+// LOAD USERS
+function loadUsers(myName){
+  const list=$("userList"),myUid=auth.currentUser?.uid;
+  if(usrUnsub)usrUnsub();
+  usrUnsub=onSnapshot(collection(db,"users"),snap=>{
+    list.innerHTML="";
+    let me=null;const others=[];
+    snap.forEach(d=>{const u=d.data();if(u.uid===myUid)me=u;else others.push(u);usersCache[u.name]=u;});
+
+    // Group chat row
+    const gl=document.createElement("div");gl.className="sec-lbl";gl.textContent="Group";list.appendChild(gl);
+    const gr=document.createElement("div");gr.className="chat-row";
+    const grBadgeId="b_GROUP_FAMILY";
+    gr.innerHTML=`<div class="av grp-av">👨‍👩‍👧</div><div class="row-info"><div class="row-name">Family Group</div><div class="row-sub">Everyone in the family</div></div><span class="ubadge" id="${grBadgeId}">0</span>`;
+    gr.onclick=()=>openChat("Family Group",myName,true);
+    list.appendChild(gr);
+
+    // Me row
+    const ml=document.createElement("div");ml.className="sec-lbl";ml.textContent="You";list.appendChild(ml);
+    if(me){
+      const row=document.createElement("div");row.className="chat-row me-row";
+      const av=me.photoURL?`<img src="${me.photoURL}" alt="">`:(me.name?.charAt(0).toUpperCase()||"?");
+      row.innerHTML=`<div class="av me-av">${av}<span class="on-dot"></span></div><div class="row-info"><div class="row-name">${esc(me.name)}</div><div class="row-sub on">● You are online</div></div><span class="you-tag">You</span>`;
+      list.appendChild(row);
+    }
+
+    // Family members
+    if(others.length>0){
+      const fl=document.createElement("div");fl.className="sec-lbl";fl.textContent="Family Members";list.appendChild(fl);
+      others.forEach(u=>{
+        const isOn=u.online===true;
+        const ls=u.lastSeen?new Date(u.lastSeen).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"";
+        const cid=[myName,u.name].sort().join("_");
+        const row=document.createElement("div");row.className="chat-row";
+        const av=u.photoURL?`<img src="${u.photoURL}" alt="">`:(u.name?.charAt(0).toUpperCase()||"?");
+        const bid="b_"+cid.replace(/[^a-zA-Z0-9]/g,"_");
+        row.innerHTML=`<div class="av">${av}<span class="${isOn?"on-dot":"off-dot"}"></span></div><div class="row-info"><div class="row-name">${esc(u.name)}</div><div class="row-sub ${isOn?"on":""}">${isOn?"● Online":(ls?"Last seen "+ls:"● Offline")}</div></div><span class="ubadge" id="${bid}">0</span>`;
+        row.onclick=()=>openChat(u.name,myName,false);
+        list.appendChild(row);
+      });
+    }else{
+      const e=document.createElement("div");e.style.cssText="text-align:center;color:var(--sub);padding:40px 20px;font-size:14px;";e.textContent="No other family members yet 👋";list.appendChild(e);
+    }
+
+    // The open chat's header (avatar/online status) used to need its own live
+    // listener on the users collection. We already have fresh data right here,
+    // so just push it into the header directly instead of opening another listener.
+    if(curChat&&!curIsGrp&&curPartner&&usersCache[curPartner]){
+      const u=usersCache[curPartner];
+      const av=$("chatAv");
+      if(av)av.innerHTML=u.photoURL?`<img src="${u.photoURL}" alt="">`:curPartner.charAt(0).toUpperCase();
+      const cus=$("cUS");
+      if(cus)cus.textContent=u.online?"● online":"Last seen "+new Date(u.lastSeen||Date.now()).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+    }
+
+    rebuildBadgeListener(myName,others);
+  });
+}
+
+// UNREAD BADGES + NEW-MESSAGE NOTIFICATIONS — ONE shared listener for the whole family,
+// instead of the old approach of opening a brand new listener per contact on every
+// users-list update (that leaked a growing pile of listeners the longer the app ran).
+// Only rebuilt when the actual set of chats changes (someone joins/leaves), not on
+// every online/offline blink.
+function rebuildBadgeListener(myName,others){
+  const newIds=["GROUP_FAMILY",...others.map(u=>[myName,u.name].sort().join("_"))];
+  const changed=newIds.length!==chatIds.length||newIds.some(id=>!chatIds.includes(id));
+  if(!changed)return;
+  chatIds=newIds;
+  if(badgeUnsub)badgeUnsub();
+  if(chatIds.length===0)return;
+  // Firestore 'in' queries cap at 30 values — fine for a family-sized app.
+  const q=query(collection(db,"messages"),where("chat","in",chatIds.slice(0,30)));
+  badgeUnsub=onSnapshot(q,snap=>{
+    const counts={};
+    snap.forEach(d=>{
+      const m=d.data();
+      if(m.sender===myName||!m.chat)return;
+      if(!m.seenBy||!m.seenBy.includes(myName))counts[m.chat]=(counts[m.chat]||0)+1;
+      if(!m.timestamp)return;
+      const last=lastTsByChat[m.chat]||0;
+      if(m.timestamp>last){
+        lastTsByChat[m.chat]=m.timestamp;
+        // last>0 means this isn't the very first snapshot for this chat — skip
+        // notifying for the entire pre-existing history on first load/rebuild.
+        if(last>0&&!(curChat===m.chat&&document.visibilityState==="visible")){
+          sendNotif(m.sender,m.text||(m.image?"📷 Photo":m.audio?"🎤 Voice":"New message"));
+        }
+      }
+    });
+    chatIds.forEach(cid=>{
+      const bid="b_"+cid.replace(/[^a-zA-Z0-9]/g,"_");
+      const b=document.getElementById(bid);
+      if(!b)return;
+      const cnt=counts[cid]||0;
+      if(cnt>0){b.textContent=cnt>99?"99+":cnt;b.classList.add("show");}else b.classList.remove("show");
+    });
+  });
+}
+
+// OPEN CHAT
+function openChat(theirName,myName,isGrp){
+  const newCid=isGrp?"GROUP_FAMILY":[myName,theirName].sort().join("_");
+  const same=newCid===curChat;
+  curPartner=theirName;curChat=newCid;curIsGrp=isGrp;
+  hide("familyScreen");hide("statusScreen");show("chatScreen");
+  $("cUN").textContent=theirName;
+  const av=$("chatAv");
+  if(isGrp){
+    av.innerHTML="👨‍👩‍👧";av.style.background="linear-gradient(135deg,#7c3aed,#a855f7)";
+    $("cUS").textContent="Family group ·  "+theirName;
+  }else{
+    // Read straight from the shared cache (kept fresh by loadUsers) instead of
+    // opening a brand new listener on the users collection every time a chat is opened.
+    const u=usersCache[theirName];
+    av.style.background="";
+    av.innerHTML=u&&u.photoURL?`<img src="${u.photoURL}" alt="">`:theirName.charAt(0).toUpperCase();
+    $("cUS").textContent=u?(u.online?"● online":"Last seen "+new Date(u.lastSeen||Date.now()).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})):"loading...";
+  }
+  // Clear badge
+  const bid="b_"+(newCid.replace(/[^a-zA-Z0-9]/g,"_"));
+  const b=document.getElementById(bid)||document.getElementById("b_"+newCid);
+  if(b)b.classList.remove("show");
+  replyTo=null;editId=null;
+  $("replyBar").classList.remove("show");$("editBar").classList.remove("show");
+  if(!same){$("messages").innerHTML="";if(msgUnsub)msgUnsub();listenMsgs(newCid);}
+  else{requestAnimationFrame(()=>{const c=$("messages");c.scrollTop=c.scrollHeight;});}
+  applyWall(localStorage.getItem("cwall")||"default");
+}
+
+function backToFamily(){
+  replyTo=null;editId=null;window._clrSel();
+  hide("chatScreen");show("familyScreen");
+}
+
+// PHOTO
+async function handlePhoto(e){
+  const f=e.target.files[0];if(!f)return;
+  e.target.value="";
+  try{
+    pendImg=await compressImage(f,{maxDim:1280,maxBytes:700000});
+    $("imgPrev").src=pendImg;$("imgPrevBar").classList.add("show");
+  }catch(err){toast("Couldn't process that photo");}
+}
+function cancelImg(){pendImg=null;$("imgPrevBar").classList.remove("show");$("imgPrev").src="";}
+
+// SEND MESSAGE
+function doSend(){
+  const inp=$("msgInp"),text=inp.value.trim(),myName=localStorage.getItem("uname");
+  if(!curChat)return;
+  if(editId){
+    if(!text)return;
+    const eid=editId;
+    editId=null;$("editBar").classList.remove("show");inp.value="";
+    updateDoc(doc(db,"messages",eid),{text,edited:true}).catch(e=>toast("Edit failed: "+e.message));
+    return;
+  }
+  if(!text&&!pendImg)return;
+  const d={chat:curChat,sender:myName,time:tnow(),timestamp:Date.now(),reactions:{},seenBy:[myName]};
+  if(replyTo){d.replyTo={sender:replyTo.sender,text:replyTo.text};replyTo=null;$("replyBar").classList.remove("show");}
+  if(pendImg){d.image=pendImg;d.text=text||"";cancelImg();}
+  else d.text=text;
+  // Clear the box right away — don't wait on the network write to resolve.
+  // While offline, Firestore queues the write locally and syncs it once back
+  // online, but that promise doesn't resolve until then, so awaiting it here
+  // would leave the input looking frozen the whole time you're offline.
+  inp.value="";inp.style.height="auto";
+  addDoc(collection(db,"messages"),d).catch(e=>toast("Message failed to send: "+e.message));
+  // Push to whoever should see this — the other person in a 1:1 chat, or
+  // everyone else in the family for the group chat.
+  const pushBody=d.image?"📷 Photo":(d.audio?"🎤 Voice message":d.text);
+  if(curIsGrp){
+    Object.keys(usersCache).forEach(n=>{if(n!==myName)sendPush(n,myName,pushBody);});
+  }else if(curPartner){
+    sendPush(curPartner,myName,pushBody);
+  }
+}
+
+// LISTEN MESSAGES
+// Builds the DOM node for one message. Used by listenMsgs for both brand-new
+// messages and re-renders of a single message that changed (edit/reaction/seen).
+function renderMsgEl(mid,msg,myName,pending){
+  const mine=msg.sender===myName;
+  const seen=msg.seenBy&&msg.seenBy.includes(curPartner);
+  const rx=msg.reactions||{};
+  const grp={};Object.entries(rx).forEach(([u,e])=>{grp[e]=grp[e]||[];grp[e].push(u);});
+  const chips=Object.entries(grp).map(([e,us])=>`<span class="rx-chip${us.includes(myName)?" mine":""}" data-mid="${mid}" data-e="${e}">${e} ${us.length}</span>`).join("");
+
+  const wrap=document.createElement("div");wrap.className="msg-wrap "+(mine?"sent":"received");
+  const el=document.createElement("div");el.className="message "+(mine?"sent":"received");
+
+  let body="";
+  if(!mine&&curIsGrp)body+=`<div class="msg-sndr">${esc(msg.sender)}</div>`;
+  if(msg.replyTo)body+=`<div class="rply-prev"><strong>${esc(msg.replyTo.sender)}</strong><span>${esc(msg.replyTo.text||"📷 Photo")}</span></div>`;
+  if(msg.image){body+=`<img class="msg-img" src="${msg.image}" alt="photo">`;if(msg.text)body+=`<div style="margin-top:4px">${esc(msg.text)}</div>`;}
+  else if(msg.audio)body+=`<audio controls src="${msg.audio}" style="width:180px;height:34px;display:block;"></audio>`;
+  else body+=`<div>${esc(msg.text||"")}${msg.edited?'<span class="edit-tag">(edited)</span>':""}</div>`;
+  const tick=mine?(pending?'<span class="rtick" title="Sending…">🕓</span>':`<span class="rtick${seen?" seen":""}">${seen?"✓✓":"✓"}</span>`):"";
+  body+=`<div class="msg-time">${msg.time||""} ${tick}</div>`;
+  el.innerHTML=body;
+
+  let pt;
+  el.addEventListener("touchstart",()=>{pt=setTimeout(()=>showOpts(mid,mine,msg,wrap,el),600);},{passive:true});
+  el.addEventListener("touchend",()=>clearTimeout(pt));
+  el.addEventListener("contextmenu",ev=>{ev.preventDefault();showOpts(mid,mine,msg,wrap,el);});
+
+  wrap.appendChild(el);
+  if(chips){const rd=document.createElement("div");rd.className="rx-bar";rd.innerHTML=chips;rd.querySelectorAll(".rx-chip").forEach(c=>c.addEventListener("click",()=>togRx(c.dataset.mid,c.dataset.e)));wrap.appendChild(rd);}
+  return wrap;
+}
+
+function listenMsgs(cid){
+  // Fresh state for this chat — msgEls/oldestTs/reachedStart are module-level
+  // so loadOlderMessages() (triggered by the button) can share them.
+  msgEls=new Map();
+  oldestTs=null;reachedStart=false;loadingOlder=false;
+  const btn=$("loadOlderBtn");if(btn)btn.classList.add("hidden");
+
+  // Live window: only the most recent PAGE_SIZE messages, kept in sync in real
+  // time. Older history is fetched on demand via loadOlderMessages() instead
+  // of being downloaded the moment the chat is opened.
+  const q=query(collection(db,"messages"),where("chat","==",cid),orderBy("timestamp"),limitToLast(PAGE_SIZE));
+  msgUnsub=onSnapshot(q,{includeMetadataChanges:true},snap=>{
+    const con=$("messages"),myName=localStorage.getItem("uname");
+    let added=false;
+    snap.docChanges().forEach(change=>{
+      const mid=change.doc.id;
+      if(change.type==="removed"){
+        const old=msgEls.get(mid);
+        if(old&&old.parentNode)old.parentNode.removeChild(old);
+        msgEls.delete(mid);
+        return;
+      }
+      const msg=change.doc.data();
+      const mine=msg.sender===myName;
+      // hasPendingWrites is true for a message that's been sent locally but
+      // hasn't been confirmed by Firestore's servers yet (e.g. while offline).
+      const pending=change.doc.metadata.hasPendingWrites;
+      if(!mine&&!pending&&msg.seenBy&&!msg.seenBy.includes(myName))updateDoc(doc(db,"messages",mid),{seenBy:[...(msg.seenBy||[]),myName]}).catch(()=>{});
+      const newWrap=renderMsgEl(mid,msg,myName,pending);
+      const old=msgEls.get(mid);
+      if(old&&old.parentNode){old.parentNode.replaceChild(newWrap,old);}
+      else{con.appendChild(newWrap);added=true;}
+      msgEls.set(mid,newWrap);
+    });
+    // Track the oldest message currently in the live window, so "load earlier"
+    // knows where to continue from. If the window came back smaller than a
+    // full page, there's nothing older to fetch.
+    if(snap.docs.length>0)oldestTs=snap.docs[0].data().timestamp;
+    if(btn){
+      if(snap.docs.length<PAGE_SIZE){reachedStart=true;btn.classList.add("hidden");}
+      else btn.classList.remove("hidden");
+    }
+    // Only auto-scroll when an actual new message arrived — not when someone
+    // just reacted to or edited an older message you might be reading.
+    if(added)requestAnimationFrame(()=>{con.scrollTop=con.scrollHeight;});
+  });
+}
+
+// Fetches the next older page of messages on demand (one-time fetch, not live)
+// and prepends it above what's currently shown, keeping the scroll position
+// anchored so the view doesn't jump.
+async function loadOlderMessages(cid){
+  if(loadingOlder||reachedStart||!oldestTs)return;
+  loadingOlder=true;
+  const btn=$("loadOlderBtn");
+  if(btn){btn.textContent="Loading…";btn.disabled=true;}
+  try{
+    const q=query(collection(db,"messages"),where("chat","==",cid),orderBy("timestamp","desc"),startAfter(oldestTs),limit(PAGE_SIZE));
+    const snap=await getDocs(q);
+    const docs=snap.docs.slice().reverse();
+    if(docs.length<PAGE_SIZE)reachedStart=true;
+    if(docs.length>0){
+      const con=$("messages");
+      const prevHeight=con.scrollHeight,prevTop=con.scrollTop;
+      const myName=localStorage.getItem("uname");
+      const frag=document.createDocumentFragment();
+      docs.forEach(d=>{
+        const mid=d.id;
+        if(msgEls.has(mid))return;
+        const wrap=renderMsgEl(mid,d.data(),myName);
+        msgEls.set(mid,wrap);
+        frag.appendChild(wrap);
+      });
+      con.insertBefore(frag,con.firstChild);
+      oldestTs=docs[0].data().timestamp;
+      con.scrollTop=con.scrollHeight-prevHeight+prevTop;
+    }
+  }catch(e){toast("Couldn't load earlier messages");}
+  finally{
+    loadingOlder=false;
+    if(btn){
+      btn.disabled=false;btn.textContent="⬆️ Load earlier messages";
+      if(reachedStart)btn.classList.add("hidden");
+    }
+  }
+}
+
+// SELECTION
+window._clrSel=function(){
+  if(selMsg)selMsg.wrap.classList.remove("selected");
+  selMsg=null;$("selBar").classList.remove("show");$("chatHdr").style.display="";
+};
+function doSel(mid,mine,msg,wrap){
+  window._clrSel();selMsg={id:mid,isMine:mine,msg,wrap};wrap.classList.add("selected");
+  $("chatHdr").style.display="none";$("selBar").classList.add("show");
+  $("selEditBtn").style.opacity=(mine&&!msg.image&&!msg.audio)?"1":"0.3";
+  $("selDelBtn").style.opacity=mine?"1":"0.3";
+}
+window._selDel=async function(){
+  if(!selMsg)return;
+  if(!selMsg.isMine){toast("You can only delete your own messages");window._clrSel();return;}
+  const id=selMsg.id;window._clrSel();
+  if(confirm("Delete this message for everyone?")){
+    try{await deleteDoc(doc(db,"messages",id));toast("Message deleted");}
+    catch(e){toast("Delete failed: "+e.message);}
+  }
+};
+window._selCopy=function(){
+  if(!selMsg)return;
+  const t=selMsg.msg.text||"";window._clrSel();
+  try{
+    const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0;top:0;left:0";
+    document.body.appendChild(ta);ta.focus();ta.select();document.execCommand("copy");document.body.removeChild(ta);
+    toast("Copied! 📋");
+  }catch(e){toast("Copy failed");}
+};
+window._selEdit=function(){
+  if(!selMsg||!selMsg.isMine){toast("Can only edit your own messages");window._clrSel();return;}
+  if(selMsg.msg.image||selMsg.msg.audio){toast("Cannot edit media messages");window._clrSel();return;}
+  editId=selMsg.id;$("msgInp").value=selMsg.msg.text||"";$("editBar").classList.add("show");$("msgInp").focus();window._clrSel();
+};
+window._selReply=function(){
+  if(!selMsg)return;
+  replyTo={id:selMsg.id,sender:selMsg.msg.sender,text:selMsg.msg.text||""};
+  $("rbName").textContent=selMsg.msg.sender;$("rbTxt").textContent=selMsg.msg.text||"📷 Photo";
+  $("replyBar").classList.add("show");$("msgInp").focus();window._clrSel();
+};
+window._selStar=function(){toast("⭐ Starred!");window._clrSel();};
+
+// MSG OPTIONS (reactions + selection)
+function showOpts(mid,mine,msg,wrap,el){
+  doSel(mid,mine,msg,wrap);
+  document.querySelectorAll(".rx-picker").forEach(p=>p.remove());
+  const pk=document.createElement("div");pk.className="rx-picker show";
+  const rect=el.getBoundingClientRect();
+  pk.style.top=Math.max(70,rect.top-80)+"px";
+  ["❤️","😂","😮","😢","👍","🙏"].forEach(e=>{
+    const s=document.createElement("span");s.textContent=e;
+    s.addEventListener("click",()=>{togRx(mid,e);pk.remove();});
+    pk.appendChild(s);
+  });
+  document.body.appendChild(pk);
+  setTimeout(()=>pk.remove(),4000);
+}
+
+// REACTIONS
+async function togRx(mid,emoji){
+  const myName=localStorage.getItem("uname");
+  const r=doc(db,"messages",mid);
+  const sn=await getDoc(r);if(!sn.exists())return;
+  const rx=sn.data().reactions||{};
+  if(rx[myName]===emoji)delete rx[myName];else rx[myName]=emoji;
+  await updateDoc(r,{reactions:rx});
+}
+
+// VOICE RECORDING
+async function togRec(){
+  if(!isRec){
+    try{
+      const s=await navigator.mediaDevices.getUserMedia({audio:true});
+      mRec=new MediaRecorder(s);aChunks=[];
+      mRec.ondataavailable=e=>aChunks.push(e.data);
+      mRec.onstop=async()=>{
+        const b=new Blob(aChunks,{type:"audio/webm"});
+        const r=new FileReader();
+        r.onloadend=async()=>{
+          const myName=localStorage.getItem("uname");
+          await addDoc(collection(db,"messages"),{chat:curChat,sender:myName,audio:r.result,text:"",time:tnow(),timestamp:Date.now(),reactions:{},seenBy:[myName]});
+          if(curIsGrp){
+            Object.keys(usersCache).forEach(n=>{if(n!==myName)sendPush(n,myName,"🎤 Voice message");});
+          }else if(curPartner){
+            sendPush(curPartner,myName,"🎤 Voice message");
+          }
+        };
+        r.readAsDataURL(b);s.getTracks().forEach(t=>t.stop());
+      };
+      mRec.start();isRec=true;$("recBtn").textContent="⏹️";$("recBtn").classList.add("rec");
+      toast("Recording… tap ⏹️ to stop");
+    }catch{toast("Microphone access denied");}
+  }else{
+    mRec.stop();isRec=false;$("recBtn").textContent="🎤";$("recBtn").classList.remove("rec");
+  }
+}
+
+// STATUS - LOAD
+function loadStatus(){
+  const feed=$("stFeed");
+  feed.innerHTML=`<div style="text-align:center;color:var(--sub);padding:30px;font-size:14px;">Loading...</div>`;
+  const q=query(collection(db,"status"),orderBy("timestamp","desc"));
+  onSnapshot(q,snap=>{
+    feed.innerHTML="";
+    const now=Date.now();
+    const hr24=86400000;
+    let hasPost=false;
+    snap.forEach(d=>{
+      const s=d.data(),pid=d.id;
+      // Auto-delete posts older than 24h
+      if(s.timestamp&&(now-s.timestamp)>hr24){deleteDoc(doc(db,"status",pid)).catch(()=>{});return;}
+      // Skip if no content
+      if(!s.text&&!s.image)return;
+      hasPost=true;
+      const myName=localStorage.getItem("uname");
+      const likes=s.likes||[],liked=likes.includes(myName);
+      const comments=s.comments||[];
+
+      const card=document.createElement("div");card.className="st-post";
+      const av=s.photoURL?`<img src="${s.photoURL}" alt="">`:(s.sender?.charAt(0)||"?");
+      card.innerHTML=`
+        <div class="st-ph">
+          <div class="st-av">${av}</div>
+          <div class="st-meta">
+            <div class="st-name">${esc(s.sender||"")}</div>
+            <div class="st-time">${s.time||""} · ${hleft(s.timestamp)}</div>
+          </div>
+        </div>
+        ${s.text?`<div class="st-body">${esc(s.text)}</div>`:""}
+        ${s.image?`<img class="st-img" src="${s.image}" alt="photo">`:""}
+        <div class="st-acts">
+          <button class="st-act like-btn${liked?" liked":""}" data-pid="${pid}">
+            ${liked?"❤️":"🤍"} ${likes.length} Like${likes.length!==1?"s":""}
+          </button>
+          <button class="st-act cmt-toggle" data-pid="${pid}">
+            💬 ${comments.length} Comment${comments.length!==1?"s":""}
+          </button>
+        </div>
+        <div class="st-comments" id="cmts_${pid}">
+          ${comments.map(c=>`<div class="st-comment"><div class="st-comment-name">${esc(c.sender)}</div><div class="st-comment-txt">${esc(c.text)}</div></div>`).join("")}
+        </div>
+        <div class="st-comment-inp" id="cinp_${pid}">
+          <input type="text" placeholder="Write a comment..." id="ctxt_${pid}">
+          <button class="st-comment-send" id="csend_${pid}">➤</button>
+        </div>`;
+
+      // Like
+      card.querySelector(".like-btn").addEventListener("click",async()=>{
+        const rf=doc(db,"status",pid);const sn=await getDoc(rf);if(!sn.exists())return;
+        const ls=sn.data().likes||[];
+        await updateDoc(rf,{likes:ls.includes(myName)?ls.filter(n=>n!==myName):[...ls,myName]});
+      });
+      // Comment toggle
+      card.querySelector(".cmt-toggle").addEventListener("click",()=>{
+        const ci=document.getElementById("cinp_"+pid);
+        ci.classList.toggle("show");
+        if(ci.classList.contains("show"))document.getElementById("ctxt_"+pid).focus();
+      });
+      // Send comment
+      document.getElementById("csend_"+pid) && card.querySelector(`#csend_${pid}`).addEventListener("click",async()=>{
+        const inp=document.getElementById("ctxt_"+pid);
+        const txt=inp.value.trim();if(!txt)return;
+        const rf=doc(db,"status",pid);const sn=await getDoc(rf);if(!sn.exists())return;
+        const cms=sn.data().comments||[];
+        await updateDoc(rf,{comments:[...cms,{sender:myName,text:txt,time:tnow()}]});
+        inp.value="";
+      });
+
+      if(s.image){card.querySelector(".st-img").addEventListener("click",()=>{$("lbImg").src=s.image;$("lbName").textContent=s.sender||"";$("lightbox").classList.add("show");});}
+      feed.appendChild(card);
+    });
+    if(!hasPost){feed.innerHTML=`<div style="text-align:center;color:var(--sub);padding:60px 20px;font-size:15px;line-height:1.8;">No status posts yet 📣<br>Be the first to share!</div>`;}
+  });
+}
+
+// STATUS - SEND
+async function sendStatus(){
+  const inp=$("stInp"),text=inp.value.trim(),myName=localStorage.getItem("uname"),u=auth.currentUser;
+  if(!text&&!stPendImg){toast("Write something first! ✏️");return;}
+  if(!u||!myName){toast("Please login again");return;}
+  const btn=$("stSendBtn");btn.disabled=true;btn.textContent="...";
+  try{
+    const d={sender:myName,text:text,time:tnow(),timestamp:Date.now(),likes:[],comments:[]};
+    if(stPendImg){d.image=stPendImg;stPendImg=null;}
+    try{const us=await getDoc(doc(db,"users",u.uid));if(us.exists()&&us.data().photoURL)d.photoURL=us.data().photoURL;}catch(e){}
+    await addDoc(collection(db,"status"),d);
+    inp.value="";toast("Status posted! 📣");
+  }catch(e){toast("Failed to post: "+e.message);}
+  finally{btn.disabled=false;btn.textContent="➤";}
+}
+
+// PROFILE
+function showProfile(){
+  const myName=localStorage.getItem("uname"),u=auth.currentUser;
+  $("prName").textContent=myName||"";$("prEmail").textContent=u?.email||"";
+  $("ppDisp").textContent=myName?.charAt(0).toUpperCase()||"?";
+  // Load profile pic
+  if(u){getDoc(doc(db,"users",u.uid)).then(sn=>{if(sn.exists()&&sn.data().photoURL){const img=document.createElement("img");img.src=sn.data().photoURL;$("ppDisp").innerHTML="";$("ppDisp").appendChild(img);}}).catch(()=>{});}
+  hide("familyScreen");show("profileScreen");
+}
+async function handlePP(e){
+  const f=e.target.files[0];if(!f)return;
+  e.target.value="";
+  try{
+    const dataUrl=await compressImage(f,{maxDim:500,maxBytes:350000});
+    const myName=localStorage.getItem("uname");await saveUser(myName,dataUrl);
+    const img=document.createElement("img");img.src=dataUrl;$("ppDisp").innerHTML="";$("ppDisp").appendChild(img);
+    toast("Profile picture updated ✅");
+  }catch(err){toast("Couldn't process that photo");}
+}
+
+// PWA INSTALL
+async function tryInstall(){
+  if(dPpt){
+    try{await dPpt.prompt();const res=await dPpt.userChoice;if(res.outcome==="accepted")toast("App installed! 🎉");dPpt=null;}
+    catch(e){toast("Install failed");}
+  }else{
+    toast("Open your browser menu and choose 'Add to Home Screen' or 'Install App'");
+  }
+}
+
+// AUTO LOGIN
+onAuthStateChanged(auth,u=>{
+  if(u){const n=localStorage.getItem("uname");if(n){saveUser(n);startPresence();showFamily(n);reqNotif();listenNotifs(n);registerPush(n);}}
+  // Hide loading screen once Firebase responds
+  if(window._loadingDone) window._loadingDone();
+});
+
+// ── BIND ALL EVENTS ──
+$("loginBtn").addEventListener("click",doLogin);
+$("msgInp").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();doSend();}});
+$("msgInp").addEventListener("input",function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,100)+"px";});
+$("sendBtn").addEventListener("click",doSend);
+$("recBtn").addEventListener("click",togRec);
+$("photoBtn").addEventListener("click",()=>$("photoInp").click());
+$("photoInp").addEventListener("change",handlePhoto);
+$("cancelImg").addEventListener("click",cancelImg);
+$("cancelReply").addEventListener("click",()=>{replyTo=null;$("replyBar").classList.remove("show");});
+$("cancelEdit").addEventListener("click",()=>{editId=null;$("editBar").classList.remove("show");$("msgInp").value="";});
+$("chatBack").addEventListener("click",backToFamily);
+$("loadOlderBtn").addEventListener("click",()=>loadOlderMessages(curChat));
+$("chatAv").addEventListener("click",()=>{const img=$("chatAv").querySelector("img");if(img){$("lbImg").src=img.src;$("lbName").textContent=curPartner||"";$("lightbox").classList.add("show");}});
+$("profileBtn").addEventListener("click",showProfile);
+$("profileBack").addEventListener("click",()=>{hide("profileScreen");show("familyScreen");});
+$("ppEditBtn").addEventListener("click",()=>$("ppInp").click());
+$("ppInp").addEventListener("change",handlePP);
+$("logoutBtn").addEventListener("click",doLogout);
+$("lbClose").addEventListener("click",()=>$("lightbox").classList.remove("show"));
+$("cpCodeBtn").addEventListener("click",()=>{try{const t=document.createElement("textarea");t.value="EDIME2025";document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);toast("Invite code copied! 📋");}catch(e){}});
+$("srchInp").addEventListener("input",()=>{
+  const q=$("srchInp").value.trim().toLowerCase();
+  document.querySelectorAll(".chat-row:not(.me-row)").forEach(r=>{const n=r.querySelector(".row-name");if(!n)return;r.style.display=(q===""||n.textContent.toLowerCase().includes(q))?"":"none";});
+  document.querySelectorAll(".sec-lbl").forEach(l=>l.style.display=q?"none":"");
+});
+$("navChats").addEventListener("click",()=>{hide("statusScreen");show("familyScreen");$("navChats").classList.add("active");$("navStatus").classList.remove("active");});
+$("navStatus").addEventListener("click",()=>{hide("familyScreen");show("statusScreen");$("navStatus").classList.add("active");$("navChats").classList.remove("active");loadStatus();});
+$("navChats2").addEventListener("click",()=>{hide("statusScreen");show("familyScreen");$("navChats").classList.add("active");$("navStatus").classList.remove("active");});
+$("navStatus2").addEventListener("click",()=>{loadStatus();});
+$("stSendBtn").addEventListener("click",sendStatus);
+$("stImgBtn").addEventListener("click",()=>$("stImgInp").click());
+$("stImgInp").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;e.target.value="";
+  try{stPendImg=await compressImage(f,{maxDim:1280,maxBytes:700000});toast("📷 Image ready — tap ➤ to post");}
+  catch(err){toast("Couldn't process that photo");}
+});
+$("instBtn").addEventListener("click",showInstallPopup);
+$("ipClose").addEventListener("click",closeInstallPopup);
+$("ipPrimaryBtn").addEventListener("click",async()=>{
+  const isIOS=/iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
+  if(!isIOS)await tryInstall();
+  closeInstallPopup();
+});
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dPpt=e;});
+document.addEventListener("click",e=>{if(e.target.classList.contains("msg-img")){$("lbImg").src=e.target.src;$("lbName").textContent="";$("lightbox").classList.add("show");}});
+</script>
+
+<!-- PWA -->
+<script>
+(function(){
+  // Set loading logo
+  const ldLogo = document.getElementById('ldLogo');
+  // Progress animation
+  const prog = document.getElementById('ldProg');
+  const ldTxt = document.getElementById('ldTxt');
+  let p = 0;
+  const iv = setInterval(() => {
+    p += Math.random() * 15;
+    if(p > 90) p = 90;
+    prog.style.width = p + '%';
+  }, 200);
+  window._loadingDone = function() {
+    clearInterval(iv);
+    prog.style.width = '100%';
+    ldTxt.textContent = 'Ready!';
+    setTimeout(() => {
+      document.getElementById('loadingScreen').classList.add('fade');
+      setTimeout(() => { document.getElementById('loadingScreen').style.display='none'; }, 500);
+    }, 300);
+  };
+
+  // Manifest
+  const m={name:"Edime Hub",short_name:"Edime Hub",description:"Your private family space",start_url:"./",display:"standalone",background_color:"#0f1923",theme_color:"#075E54",orientation:"portrait-primary",icons:[{src:window.ICON_B64,sizes:"192x192",type:"image/png",purpose:"any maskable"},{src:window.ICON_B64,sizes:"512x512",type:"image/png",purpose:"any maskable"}]};
+  const l=document.createElement("link");l.rel="manifest";l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/json"}));document.head.appendChild(l);
+  // Service worker
+  if("serviceWorker"in navigator){
+    const sw=`const C="eh-v3";
+const CACHE_URLS=[];
+self.addEventListener("install",e=>{self.skipWaiting();});
+self.addEventListener("activate",e=>{
+  e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim()));
+});
+self.addEventListener("fetch",e=>{
+  const url=e.request.url;
+  // Don't cache Firebase/Google API calls
+  if(url.includes("firebase")||url.includes("googleapis")||url.includes("gstatic"))return;
+  // Cache-first for the main HTML file
+  if(url.includes(".html")||url===self.location.origin+"/"){
+    e.respondWith(
+      caches.open(C).then(cache=>
+        fetch(e.request).then(res=>{cache.put(e.request,res.clone());return res;})
+        .catch(()=>caches.match(e.request))
+      )
+    );
+    return;
+  }
+  e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));
+});`;
+    navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:"application/javascript"}))).catch(()=>{});
+  }
+})();
+</script>
+</body>
+</html>
